@@ -153,12 +153,6 @@ body {
     display: none;
 }
 
-.china-time {
-    margin: -0.3rem 0 0.75rem;
-    color: #385868;
-    font-size: 0.9rem;
-}
-
 .schedule-table td.is-current-lecture {
     position: relative;
     z-index: 1;
