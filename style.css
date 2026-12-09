@@ -60,6 +60,7 @@ body {
     margin: -0.3rem 0 0.75rem;
     color: #385868;
     font-size: 0.9rem;
+    visibility: hidden;
 }
 .site-header nav a {
     color: #24566b;
