@@ -5,13 +5,16 @@
 }
 
 body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
     margin: 0;
     background-color: azure;
     font-family: Arial, sans-serif;
 }
 
 .site-footer {
-    margin-top: 2rem;
+    margin-top: auto;
     padding: 1rem clamp(1rem, 3vw, 2rem);
     border-top: 1px solid #d5e4e8;
     background: white;
@@ -116,6 +119,7 @@ body {
 }
 
 .content {
+    flex: 1 0 auto;
     width: 100%;
     max-width: 1600px;
     margin: 1rem auto;
