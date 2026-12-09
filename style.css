@@ -56,12 +56,6 @@ body {
     align-items: center;
     gap: 1.5rem;
 }
-.china-time {
-    margin: -0.3rem 0 0.75rem;
-    color: #385868;
-    font-size: 0.9rem;
-    visibility: hidden;
-}
 
 .site-header nav a {
     color: #24566b;
@@ -626,6 +620,7 @@ thead th:last-child {
     margin: 0.35rem clamp(1rem, 3vw, 2rem);
     color: #385868;
     font-size: 0.8rem;
+    background: transparent;
 }
 
 .notification-status:empty {

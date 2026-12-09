@@ -25,13 +25,20 @@ export const setupPushNotifications = (button, status) => {
         "PushManager" in window &&
         "Notification" in window;
     if (!isSupported) {
-        button.hidden = true;
+        const message = "Push notifications aren't supported in this browser. On iPhone or iPad, add this page to your Home Screen and open it there.";
+        button.textContent = "Enable notifications";
+        button.setAttribute("aria-pressed", "false");
+        setStatus(status, message);
+        button.addEventListener("click", () => setStatus(status, message));
         return;
     }
 
     if (!window.isSecureContext) {
-        button.disabled = true;
-        setStatus(status, "Mobile push notifications require an HTTPS page or localhost.");
+        const message = "Push notifications require an HTTPS page or localhost.";
+        button.textContent = "Enable notifications";
+        button.setAttribute("aria-pressed", "false");
+        setStatus(status, message);
+        button.addEventListener("click", () => setStatus(status, message));
         return;
     }
 
@@ -116,13 +123,18 @@ export const setupPushNotifications = (button, status) => {
         } catch (error) {
             isBusy = false;
             console.error("Could not prepare push notifications:", error);
-            button.disabled = true;
+            button.disabled = false;
+            button.textContent = "Enable notifications";
             setStatus(status, `Could not prepare notifications: ${error.message}`);
         }
     })();
 
     button.addEventListener("click", async () => {
-        if (!registration || isBusy) {
+        if (isBusy) {
+            return;
+        }
+        if (!registration) {
+            setStatus(status, "Notifications could not be prepared. Check browser support and HTTPS, then reload the page.");
             return;
         }
         isBusy = true;
@@ -165,9 +177,12 @@ export const setupPushNotifications = (button, status) => {
             subscriptionSaved = false;
             showSubscriptionStatus();
             if (operation === "create the browser push subscription") {
+                const reason = error instanceof Error
+                    ? `${error.name}: ${error.message}`
+                    : String(error);
                 setStatus(
                     status,
-                    "The browser's push service rejected the subscription. Check that the VAPID public/private keys in Supabase are a matching pair, then retry with a supported browser and a working network."
+                    `The browser could not create a push subscription (${reason}). Check browser support, notification permission, and network access. A VAPID key-pair mismatch usually affects delivery after subscribing.`
                 );
             } else {
                 setStatus(status, `Could not ${operation}: ${error.message}`);
